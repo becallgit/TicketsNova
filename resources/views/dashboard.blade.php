@@ -42,7 +42,7 @@
   
     @if ($userRole == 'admin')
         @foreach ($ticketsPorEquipo as $equipo)
-        @if ($equipo->nombre != 'Nova') 
+        @if ($equipo->nombre != 'Nova' && $equipo->nombre != 'Aldauto') 
         <a  class="direct" href="{{ route('ver.accesoDirecto',$equipo->id) }}">
             <div class="equipo">
                 <div class="team-title">{{ $equipo->nombre }}</div>
