@@ -39,6 +39,7 @@
                     <th>Nombre Cliente</th>
                     <!-- <th>Telefono de contacto</th> -->
                     <th>Matricula</th>
+                    <th>Kilometros</th>
                     <th>Bastidor</th>
                     <th>Observaciones</th>
                     <th>Estado</th>
@@ -76,6 +77,7 @@
                         <td>{{ $ticket->nombre_cliente}}</td>
                         <!-- <td>{{ $ticket->telefono }}</td> -->
                         <td>{{ $ticket->matricula }}</td>
+                        <td>{{ $ticket->kilometros }}</td>
                         <td>{{ $ticket->bastidor }}</td>
                         <td style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ $ticket->observaciones_ticket}}</td>
                            @php
