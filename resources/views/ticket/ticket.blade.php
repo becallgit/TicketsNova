@@ -73,6 +73,11 @@
               
                  </div>
                  <div class="form-group">
+                     <label for="kilometros">Kilometros</label>
+                     <input type="text" id="kilometros" name="kilometros" value="{{ $ticket->kilometros }}" readonly>
+              
+                 </div>
+                 <div class="form-group">
                      <label for="bastidor">Bastidor</label>
                      <input type="text" id="bastidor" name="bastidor" value="{{ $ticket->bastidor }}" readonly>
                     

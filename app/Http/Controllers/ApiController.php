@@ -26,6 +26,7 @@ class ApiController extends Controller
             $incidencia = $request->input('tipo_incidencia');
             $presupuesto = $request->input('presupuesto');
             $campana = $request->input('campana');
+            $kilometros = $request->input('kilometros');
     
             $ticket = Ticket::create([
                 'idlogcall' => $idlogcall,
@@ -39,7 +40,8 @@ class ApiController extends Controller
                 'estado' => $estado,
                 'tipo_incidencia'=>$incidencia,
                 'presupuesto'=>$presupuesto,
-                'campana' => $campana
+                'campana' => $campana,
+                'kilometros' => $kilometros
             ]);
             $ticketId = $ticket->id;
             $enlace = "https://asicticket.nova-iberia.es/ticket/$ticketId";

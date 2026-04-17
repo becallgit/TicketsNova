@@ -26,7 +26,8 @@ class Ticket extends Model
         'pausado',
         'tipo_incidencia',
         'presupuesto',
-        'campana'
+        'campana',
+        'kilometros'
     ];
    protected $table = "tickets";
    public function team()
