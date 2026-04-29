@@ -24,7 +24,8 @@ class Ticket_Interno extends Model
         'adjuntos',
         'answer_client',
         'ask_nova',
-        'matricula'
+        'matricula',
+        'tipo_incidencia'
     ];
    protected $table = "tickets_internos";
 

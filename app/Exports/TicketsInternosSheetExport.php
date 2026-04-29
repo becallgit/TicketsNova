@@ -40,6 +40,24 @@ class TicketsInternosSheetExport implements FromCollection, WithMapping, WithHea
             $query->where('tipo_solicitud', $this->filters['tipo_solicitud']);
         }
 
+        if (!empty($this->filters['tipo_solicitud']) && $this->filters['tipo_solicitud'] === 'Incidencia') {
+            $tiposIncidencia = $this->filters['tipo_incidencia'] ?? null;
+
+            if (!empty($tiposIncidencia)) {
+                if (!is_array($tiposIncidencia)) {
+                    $tiposIncidencia = [$tiposIncidencia];
+                }
+
+                $tiposIncidencia = array_values(array_filter($tiposIncidencia, function ($v) {
+                    return $v !== null && $v !== '';
+                }));
+
+                if (!empty($tiposIncidencia)) {
+                    $query->whereIn('tipo_incidencia', $tiposIncidencia);
+                }
+            }
+        }
+
         if (!empty($this->filters['creado_desde'])) {
             $query->whereDate('creado', '>=', $this->filters['creado_desde']);
         }
@@ -62,6 +80,7 @@ class TicketsInternosSheetExport implements FromCollection, WithMapping, WithHea
             $ticket->para,
             $asignadoA,
             $ticket->tipo_solicitud,
+            $ticket->tipo_incidencia,
             $ticket->cliente,
             $ticket->marca,
             $ticket->sede,
@@ -84,6 +103,7 @@ class TicketsInternosSheetExport implements FromCollection, WithMapping, WithHea
             'Para',
             'Asignado A',
             'Tipo Solicitud',
+            'Tipo Incidencia',
             'Cliente',
             'Marca',
             'Sede',
@@ -120,14 +140,15 @@ class TicketsInternosSheetExport implements FromCollection, WithMapping, WithHea
             'E' => 20,
             'F' => 20,
             'G' => 20,
-            'H' => 30,
-            'I' => 15,
-            'J' => 20,
-            'K' => 25,
-            'L' => 20,
-            'M' => 25,
+            'H' => 20,
+            'I' => 30,
+            'J' => 15,
+            'K' => 20,
+            'L' => 25,
+            'M' => 20,
             'N' => 25,
             'O' => 25,
+            'P' => 25,
         ];
     }
 }

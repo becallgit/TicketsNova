@@ -37,6 +37,7 @@ class TicketController extends Controller
             $ticket = new Ticket_Interno();
             $ticket->solicitante = Auth::user()->username;
             $ticket->tipo_solicitud = $request->input('tipo_solicitud');
+            $ticket->tipo_incidencia = $request->input('tipo_incidencia');
             $ticket->cliente = $request->input('cliente');
             $ticket->marca = $request->input('marca');
             $ticket->sede = $request->input('sede');

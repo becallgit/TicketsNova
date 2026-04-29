@@ -18,6 +18,20 @@ use Illuminate\Support\Facades\Response;
 class TicketsInternosController extends Controller
 {
 
+    public function updateTipoIncidencia(Request $request, $id)
+    {
+        $ticket = Ticket_Interno::findOrFail($id);
+
+        $validated = $request->validate([
+            'tipo_incidencia' => ['nullable', 'in:Herramientas digitales,Agente,Ambos'],
+        ]);
+
+        $ticket->tipo_incidencia = $validated['tipo_incidencia'] ?? null;
+        $ticket->save();
+
+        return redirect()->back()->with('success', 'Tipo de incidencia actualizado.');
+    }
+
     public function saveAtach(Request $request, $id)
     {
         $ticket = Ticket_Interno::findOrFail($id);

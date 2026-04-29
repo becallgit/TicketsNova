@@ -27,6 +27,7 @@
             <select id="cliente" name="cliente">
                 <option value="" disabled selected>Selecciona...</option>
                 @if (Auth::user()->team_id == 1)
+
                      <option value="Dismoauto" selected>Dismoauto</option>
                 @endif
                   @if (Auth::user()->team_id == 3)
@@ -133,7 +134,6 @@ marcaSelect.addEventListener("change", function () {
 
 function actualizarSedes(cliente, marca) {
     sedeSelect.innerHTML = '<option value="" disabled selected>Selecciona...</option>';
-
     if (cliente === "Vera Import") {
         let sedes = [];
         if (["Volkswagen", "Comerciales", "Audi"].includes(marca)) {
@@ -180,7 +180,6 @@ window.addEventListener("DOMContentLoaded", function () {
 });
 
 </script>
-
     <style>
         body {
             font-family: "Roboto";

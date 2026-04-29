@@ -82,7 +82,7 @@ class DashboardController extends Controller
 
         public function exportTicketsInternosFilter(Request $request)
         {
-            $filters = $request->only(['cliente', 'creado_desde', 'creado_hasta', 'sede', 'matricula', 'tipo_solicitud']);
+            $filters = $request->only(['cliente', 'creado_desde', 'creado_hasta', 'sede', 'matricula', 'tipo_solicitud', 'tipo_incidencia']);
             $actual = Carbon::now()->format('d-m-Y');
 
             return Excel::download(new TicketsInternosSheetExport($filters), "TICKETS-INTERNOS-$actual.xlsx");

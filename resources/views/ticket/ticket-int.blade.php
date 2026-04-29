@@ -68,6 +68,29 @@
                     <label for="tipo_solicitud">Tipo de solicitud</label>
                     <input type="text" id="tipo_solicitud" name="tipo_solicitud" value="{{ $ticket->tipo_solicitud }}" readonly>
                 </div>
+            @if(Auth::user()->team_id == 4)
+                @if($ticket->tipo_solicitud === 'Incidencia')
+                <form action="{{ route('interno.tipo_incidencia.update', $ticket->id) }}" method="POST">
+                    @csrf
+                    <div class="form-group">
+                        <label for="tipo_incidencia">Tipo de Incidencia</label>
+                        <div class="tipo-incidencia-row">
+                            <select id="tipo_incidencia" name="tipo_incidencia">
+                                <option value="" label="Selecciona..."></option>
+                                <option value="Herramientas digitales" {{ $ticket->tipo_incidencia === 'Herramientas digitales' ? 'selected' : '' }}>Herramientas digitales</option>
+                                <option value="Agente" {{ $ticket->tipo_incidencia === 'Agente' ? 'selected' : '' }}>Agente</option>
+                                <option value="Ambos" {{ $ticket->tipo_incidencia === 'Ambos' ? 'selected' : '' }}>Ambos</option>
+                            </select>
+                      
+                           
+                        </div>
+                        <br>
+                         <button type="submit" class="submit-btn submit-btn-tipo-incidencia">Guardar incidencia</button>
+                    </div>
+                </form>
+                @endif
+                @endif
+                
                 <div class="form-group">
                     <label for="cliente">Cliente</label>
                     <input type="text" id="cliente" name="cliente" value="{{ $ticket->cliente }}" readonly>
@@ -390,6 +413,13 @@
             border-radius: 5px;
             transition: background-color 0.3s ease;
         }
+        .submit-btn-tipo-incidencia {
+            float: none;
+            width: auto;
+            padding: 6px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+        }
           .submit-btn:hover {
             background-color: #b4c3d6;
         }
@@ -529,7 +559,8 @@
         }
 
         .form-group input,
-        .form-group textarea {
+        .form-group textarea,
+        .form-group select {
             width: 100%;
             padding: 8px;
             font-size: 14px;

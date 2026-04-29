@@ -121,6 +121,16 @@
                             <option value="Consulta">Consulta</option>
                         </select>
 
+                        <div id="ti_tipo_incidencia_group" style="display:none;">
+                            <label for="ti_tipo_incidencia">Tipo de Incidencia</label>
+                            <select id="ti_tipo_incidencia" name="tipo_incidencia">
+                                <option value="" label="Selecciona..."></option>
+                                <option value="Herramientas digitales">Herramientas digitales</option>
+                                <option value="Agente">Agente</option>
+                                <option value="Ambos">Ambos</option>
+                            </select>
+                        </div>
+
                         <button type="submit">Exportar Tickets Internos</button>
                         <button type="button" id="close-export-modal">Cerrar</button>
                     </form>
@@ -136,11 +146,28 @@
             const closeBtn = document.getElementById('close-export-modal');
             const closeTopBtn = document.getElementById('close-export-modal-top');
 
+            const tiTipoSolicitud = document.getElementById('ti_tipo_solicitud');
+            const tiTipoIncidenciaGroup = document.getElementById('ti_tipo_incidencia_group');
+            const tiTipoIncidencia = document.getElementById('ti_tipo_incidencia');
+
             if (!openBtn || !modal || !closeBtn || !closeTopBtn) return;
+
+            function actualizarFiltroTipoIncidencia() {
+                if (!tiTipoSolicitud || !tiTipoIncidenciaGroup || !tiTipoIncidencia) return;
+
+                const esIncidencia = tiTipoSolicitud.value === 'Incidencia';
+                tiTipoIncidenciaGroup.style.display = esIncidencia ? 'block' : 'none';
+                tiTipoIncidencia.disabled = !esIncidencia;
+
+                if (!esIncidencia) {
+                    tiTipoIncidencia.selectedIndex = 0;
+                }
+            }
 
             openBtn.addEventListener('click', function (e) {
                 e.preventDefault();
                 modal.style.display = 'flex';
+                actualizarFiltroTipoIncidencia();
             });
 
             closeBtn.addEventListener('click', function () {
@@ -154,6 +181,11 @@
             modal.addEventListener('click', function (e) {
                 if (e.target === modal) modal.style.display = 'none';
             });
+
+            if (tiTipoSolicitud) {
+                tiTipoSolicitud.addEventListener('change', actualizarFiltroTipoIncidencia);
+                actualizarFiltroTipoIncidencia();
+            }
         })();
     </script>
 
