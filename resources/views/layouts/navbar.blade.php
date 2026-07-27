@@ -97,7 +97,7 @@
                         <select id="ti_cliente" name="cliente">
                             <option value="" label="Selecciona..."></option>
                             @foreach ($teams as $team)
-                                <option value="{{ $team->nombre }}">{{ $team->nombre }}</option>
+                                <option value="{{ $team->nombre }}">{{ $team->nombre === 'Riscal' ? 'Talleres Riscal' : $team->nombre }}</option>
                             @endforeach
                         </select>
 
