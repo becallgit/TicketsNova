@@ -173,6 +173,14 @@ function actualizarSedes(cliente, marca) {
             option.textContent = sede;
             sedeSelect.appendChild(option);
         });
+    } else if (cliente === "Rioja Motor") {
+
+        sedeOptions["Rioja Motor"].forEach(sede => {
+            const option = document.createElement("option");
+            option.value = sede;
+            option.textContent = sede;
+            sedeSelect.appendChild(option);
+        });
     } else {
         sedeSelect.innerHTML = '<option value="" disabled selected>No hay sedes disponibles</option>';
     }
