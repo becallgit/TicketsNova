@@ -39,11 +39,15 @@
                  @if (Auth::user()->team_id == 5)
                    <option value="Aldauto" selected>Aldauto</option>
                 @endif
+                 @if (Auth::user()->team_id == 6)
+                   <option value="Rioja Motor" selected>Rioja Motor</option>
+                @endif
                  @if (Auth::user()->rol== "admin")
                   <option value="Dismoauto">Dismoauto</option>
                    <option value="Riscal">Riscal</option>
                     <option value="Vera Import">Vera Import</option>
                     <option value="Aldauto">Aldauto</option>
+                    <option value="Rioja Motor">Rioja Motor</option>
                 @endif
                 </select>
         </div>
@@ -86,7 +90,8 @@
     "Dismoauto": ["Skoda"],
     "Riscal": ["Audi", "Volkswagen", "Otras marcas"],
     "Vera Import": ["Volkswagen", "Audi", "Seat", "Cupra", "Skoda", "Comerciales"],
-    "Aldauto": ["Skoda"]
+    "Aldauto": ["Skoda"],
+    "Rioja Motor": ["Volkswagen", "Audi", "Seat", "Skoda","LCV"],
 };
 
 const sedeOptions = {
@@ -94,6 +99,7 @@ const sedeOptions = {
     "Riscal": ["Alcorcón"],
     "Vera Import": ["El Ejido", "Vera", "Huércal de Almería", "Albox"],
     "Aldauto": ["Alcobendas","Colmenar Viejo"],
+    "Rioja Motor": ["Calahorra"],
 };
 
 const clienteSelect = document.getElementById("cliente");
