@@ -33,6 +33,7 @@
             <option value="2">Vera Import</option>
             <option value="3">Talleres Riscal</option>
             <option value="5">Aldauto</option>
+            <option value="6">Rioja Motor</option>
         </select>
         @endif
         <button type="submit">Filtrar</button>
