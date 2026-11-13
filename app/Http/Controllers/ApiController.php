@@ -70,6 +70,9 @@ class ApiController extends Controller
             }else if($team == 6){
                 Mail::to("estrella@riojamotor.com")->send(new NotifyAbierto($enlace));
                 Log::info("correo enviado a Riojamotor");
+            }else if($team == 7){
+                Mail::to("cliente@belabiamotor.com")->send(new NotifyAbierto($enlace));
+                Log::info("correo enviado a Belabia Motor");
             }
           
            
