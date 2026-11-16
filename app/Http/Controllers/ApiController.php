@@ -74,6 +74,10 @@ class ApiController extends Controller
                 Mail::to("cliente@belabiamotor.com")->send(new NotifyAbierto($enlace));
                 Log::info("correo enviado a Belabia Motor");
             }
+            else if($team == 8){
+                Mail::to("parmelia@riojamotor.com")->send(new NotifyAbierto($enlace));
+                Log::info("correo enviado a logrono Motor");
+            }
           
            
             Log::info("Ticket creado con ID: " . $ticketId);
