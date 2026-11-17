@@ -42,12 +42,20 @@
                  @if (Auth::user()->team_id == 6)
                    <option value="Rioja Motor" selected>Rioja Motor</option>
                 @endif
+                 @if (Auth::user()->team_id == 7)
+                   <option value="Belabia/Lendiz" selected>Belabia/Lendiz</option>
+                @endif
+                 @if (Auth::user()->team_id == 8)
+                   <option value="Rioja Motor Logroño" selected>Rioja Motor Logroño</option>
+                @endif
                  @if (Auth::user()->rol== "admin")
                   <option value="Dismoauto">Dismoauto</option>
                    <option value="Riscal">Riscal</option>
                     <option value="Vera Import">Vera Import</option>
                     <option value="Aldauto">Aldauto</option>
                     <option value="Rioja Motor">Rioja Motor</option>
+                    <option value="Rioja Motor Logroño">Rioja Motor Logroño</option>
+                    <option value="Belabia/Lendiz">Belabia/Lendiz</option>
                 @endif
                 </select>
         </div>
@@ -92,6 +100,8 @@
     "Vera Import": ["Volkswagen", "Audi", "Seat", "Cupra", "Skoda", "Comerciales"],
     "Aldauto": ["Skoda"],
     "Rioja Motor": ["Volkswagen", "Audi", "Seat", "Skoda","LCV"],
+    "Rioja Motor Logroño": ["VW/LCV/Skoda","Audi","Seat/Cupra"],
+    "Belabia/Lendiz": ["VW/LCV/Skoda", "Seat/Cupra"],
 };
 
 const sedeOptions = {
@@ -100,6 +110,8 @@ const sedeOptions = {
     "Vera Import": ["El Ejido", "Vera", "Huércal de Almería", "Albox"],
     "Aldauto": ["Alcobendas","Colmenar Viejo"],
     "Rioja Motor": ["Calahorra"],
+    "Rioja Motor Logroño": ["Logroño"],
+    "Belabia/Lendiz": ["Vitoria"],
 };
 
 const clienteSelect = document.getElementById("cliente");
@@ -181,7 +193,24 @@ function actualizarSedes(cliente, marca) {
             option.textContent = sede;
             sedeSelect.appendChild(option);
         });
-    } else {
+    }else if (cliente === "Rioja Motor Logroño") {
+
+        sedeOptions["Rioja Motor Logroño"].forEach(sede => {
+            const option = document.createElement("option");
+            option.value = sede;
+            option.textContent = sede;
+            sedeSelect.appendChild(option);
+        });
+    }else if (cliente === "Belabia/Lendiz") {
+
+        sedeOptions["Belabia/Lendiz"].forEach(sede => {
+            const option = document.createElement("option");
+            option.value = sede;
+            option.textContent = sede;
+            sedeSelect.appendChild(option);
+        });
+    }
+     else {
         sedeSelect.innerHTML = '<option value="" disabled selected>No hay sedes disponibles</option>';
     }
 }
