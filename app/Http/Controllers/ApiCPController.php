@@ -9,7 +9,7 @@ use Exception;
 use Carbon\Carbon;
 use App\Mail\NotifyAbierto;
 use Illuminate\Support\Facades\Mail;
-class ApiController extends Controller
+class ApiCPController extends Controller
 {
     public function CreateTicket(Request $request)
     {
@@ -41,7 +41,7 @@ class ApiController extends Controller
             $team = $ticket->team_id;
           if($team == 9){
                 try{
-                     Mail::to("tatiana.pizarro@becallgroup.com")->send(new NotifyAbierto($enlace));
+                     Mail::to("veronica.sanchez@becallgroup.com")->send(new NotifyAbierto($enlace));
               
                     Log::info("correo enviado a tatiana");
                 }catch (Exception $e) {
