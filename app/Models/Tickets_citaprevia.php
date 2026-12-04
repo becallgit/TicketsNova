@@ -10,6 +10,7 @@ class Tickets_citaprevia extends Model
     use HasFactory;
     protected $fillable = [
         'idlogcall',
+        'para',
         'nombre_cliente',
         'team_id',
         'matricula',

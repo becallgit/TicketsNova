@@ -25,11 +25,11 @@
                          <i class="fa-solid fa-circle"></i> {{$ticket->estado}} 
 
                
-                           <!-- @if($ticket->usuarioAsignado && $ticket->usuarioAsignado->id == Auth::user()->id)
-                        <a href="{{ route('cerrar.ticket', $ticket->id) }}" class="icono" title="Cerrar Ticket">
+                            @if($ticket->usuarioAsignadoCP && $ticket->usuarioAsignadoCP->id == Auth::user()->id)
+                        <a href="{{ route('cerrar.ticketCP', $ticket->id) }}" class="icono" title="Cerrar Ticket">
                             <i class="fa-solid fa-door-closed"></i>
                         </a>
-                    @endif -->
+                    @endif
 
                     
                      </span>

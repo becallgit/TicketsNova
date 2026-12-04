@@ -42,7 +42,7 @@
                     <a href="#"><i class="fa-solid fa-ticket"></i>&nbsp;&nbsp;Cita Previa </a>
                     <div class="dropdown-content">
                          <a href="{{ route('ver.citaprevia') }}"><i class="fa-solid fa-person-circle-question"></i>&nbsp;Totales</a>
-                         <a href="{{ route('interno.parami') }}"><i class="fa-solid fa-user-tie"></i>&nbsp;Mis Solicitudes de CP</a>
+                         <a href="{{ route('ver.cp.mispetis') }}"><i class="fa-solid fa-user-tie"></i>&nbsp;Mis Solicitudes de CP</a>
                     </div>
                 </li>
               @endif

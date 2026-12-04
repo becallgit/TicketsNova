@@ -106,7 +106,8 @@ class CitaPreviaController extends Controller
             $username = $user ? $user->username : null;
 
             Tickets_citaprevia::where('id', $id_ticket)->update([
-                'estado'=>"En Curso"
+                'estado'=>"En Curso",
+                'para' => $username
     
             ]);
     
@@ -125,5 +126,63 @@ class CitaPreviaController extends Controller
             Log::error('Error al asignar el ticket con id : '. $id_ticket . ' mensaje de error ' . $e->getMessage());
         }
 
+    }
+
+    public function CerrarTicket($id){
+        try{
+
+        
+            $ticket = Tickets_citaprevia::find($id);
+            if ($ticket) {
+                $ticket->estado = 'Cerrado';
+                $ticket->cerrado = Carbon::now()->format('Y-m-d H:i:s');
+                $ticket->save();
+            }
+            return redirect()->back()->with('success', 'ticket cerrado.');
+        }catch(Exception $e){
+            Log::error('Error al cerrar el ticket  con id: '.$id . "con mensaje" . $e->getMessage());
+        }
+    }
+
+     public function MisPeticiones(Request $request)
+    {
+           $username = Auth::user()->username;
+    
+         $query= Tickets_citaprevia::where('para', $username);
+    
+        if ($request->filled('id')) {
+            $query->where('id', $request->input('id'));
+        }
+    
+    
+        if ($request->filled('nombre_cliente')) {
+            $query->where('nombre_cliente', 'like', '%' . $request->input('nombre_cliente') . '%');
+        }
+    
+        if ($request->filled('matricula')) {
+            $query->where('matricula', 'like', '%' . $request->input('matricula') . '%');
+        }
+    
+        if ($request->filled('telefono')) {
+            $query->where('telefono', 'like', '%' . $request->input('telefono') . '%');
+        }
+    
+        if ($request->filled('kilometros')) {
+            $query->where('kilometros', 'like', '%' . $request->input('kilometros') . '%');
+        }
+    
+        if ($request->filled('creado')) {
+            $query->whereDate('creado', '>=', $request->input('creado'));
+        }
+     if ($request->filled('estado')) {
+            $query->where('estado', 'like', '%' . $request->input('estado') . '%');
+        }
+     
+        $tickets = $query->paginate(10)->appends($request->all());
+
+    
+        return view('citaprevia.mispetis', compact('username', 'tickets'));
+
+         
     }
 }

@@ -80,9 +80,12 @@ Route::middleware(['auth'])->group(function () {
 
     
     //CITA PREVIA   
-    Route::get('/CP/tickets', [CitaPreviaController::class, 'ShowTickets'])->name('ver.citaprevia');
+    Route::get('/CP/tickets', [CitaPreviaController::class, 'MisPeticiones'])->name('ver.cp.mispetis');
+    Route::get('/CP/tickets/mis-peticiones', [CitaPreviaController::class, 'ShowTickets'])->name('ver.citaprevia');
     Route::get('/CP/tickets/{id}', [CitaPreviaController::class, 'mostrarTicket'])->name('ver.citaprevia.detalle');
-        Route::get('/tickets/CP/get-users-in', [CitaPreviaController::class, 'getUsersByTicket'])->name('cp.get-users');
+    Route::get('/tickets/CP/get-users-in', [CitaPreviaController::class, 'getUsersByTicket'])->name('cp.get-users');
     Route::post('/tickets/CP/asignar-in', [CitaPreviaController::class, 'asignarTicket'])->name('cp.asignar');
+
+    Route::get('/tickets/CP/cerrar/{id}', [CitaPreviaController::class, 'CerrarTicket'])->name('cerrar.ticketCP');
 
     });
