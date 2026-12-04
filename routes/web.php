@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\TicketsInternosController;
+use App\Http\Controllers\CitaPreviaController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -76,4 +77,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/descargar/{nombre}', [TicketsInternosController::class, 'descargar'])->name('archivo.descargar');
     Route::delete('/archivo/eliminar/{ticket}/{archivo}', [TicketsInternosController::class, 'eliminarArchivo'])->name('archivo.eliminar');
     Route::get('/tickets/mis-peticiones', [TicketsInternosController::class, 'MisPeticiones'])->name('interno.mispetis');
-});
+
+    
+    //CITA PREVIA   
+    Route::get('/CP/tickets', [CitaPreviaController::class, 'ShowTickets'])->name('ver.citaprevia');
+    Route::get('/CP/tickets/{id}', [CitaPreviaController::class, 'mostrarTicket'])->name('ver.citaprevia.detalle');
+        Route::get('/tickets/CP/get-users-in', [CitaPreviaController::class, 'getUsersByTicket'])->name('cp.get-users');
+    Route::post('/tickets/CP/asignar-in', [CitaPreviaController::class, 'asignarTicket'])->name('cp.asignar');
+
+    });
