@@ -15,7 +15,7 @@ class Tickets_citaprevia extends Model
         'team_id',
         'matricula',
         'telefono',
-        'observaciones_ticket',
+        'observaciones',
         'estado',
         'creado',
         'cerrado',
