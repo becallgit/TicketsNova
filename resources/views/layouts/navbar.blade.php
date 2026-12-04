@@ -39,9 +39,9 @@
               @if (Auth::user()->team_id == 9 || Auth::user()->username == "superadmin" )
               
                 <li class="dropdown">
-                    <a href="#"><i class="fa-solid fa-ticket"></i>&nbsp;&nbsp;Cita Previa </a>
+                    <a href="#"><i class="fa-solid fa-calendar"></i></i>&nbsp;&nbsp;Cita Previa </a>
                     <div class="dropdown-content">
-                         <a href="{{ route('ver.citaprevia') }}"><i class="fa-solid fa-person-circle-question"></i>&nbsp;Totales</a>
+                         <a href="{{ route('ver.citaprevia') }}"><i class="fa-solid fa-earth-africa"></i>&nbsp;Totales</a>
                          <a href="{{ route('ver.cp.mispetis') }}"><i class="fa-solid fa-user-tie"></i>&nbsp;Mis Solicitudes de CP</a>
                     </div>
                 </li>

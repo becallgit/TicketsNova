@@ -42,8 +42,10 @@
   
     @if ($userRole == 'admin')
         @foreach ($ticketsPorEquipo as $equipo)
-        @if ($equipo->nombre != 'Nova' && $equipo->nombre != 'Aldauto') 
-        <a  class="direct" href="{{ route('ver.accesoDirecto',$equipo->id) }}">
+        @if ($equipo->nombre != 'Nova' && $equipo->nombre != 'Aldauto' && ($equipo->id != 9 || $puedeVerTeam9))
+        @if ($equipo->id != 9)
+        <a class="direct" href="{{ route('ver.accesoDirecto', $equipo->id) }}">
+        @endif
             <div class="equipo">
                 <div class="team-title">{{ $equipo->nombre }}</div>
                 <div class="tarjetas-container">
@@ -57,7 +59,9 @@
                     </div>
                 </div>
             </div>
-            </a>
+        @if ($equipo->id != 9)
+        </a>
+        @endif
             @endif
         @endforeach
     @else
@@ -75,6 +79,21 @@
                 </div>
             </div>
         </div>
+        @if ($equipoAdicional)
+            <div class="equipo">
+                <div class="team-title">{{ $equipoAdicional->nombre }}</div>
+                <div class="tarjetas-container">
+                    <div class="tarjeta">
+                        <div class="texto">Solicitudes Abiertas</div>
+                        <div class="numero">{{ $equipoAdicional->tickets_abiertos }}</div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="texto">Solicitudes Sin Asignar</div>
+                        <div class="numero">{{ $equipoAdicional->tickets_sin_asignar }}</div>
+                    </div>
+                </div>
+            </div>
+        @endif
     @endif
   
 

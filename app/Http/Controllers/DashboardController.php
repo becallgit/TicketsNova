@@ -22,12 +22,14 @@ class DashboardController extends Controller
         $username = Auth::user()->username;
         $userRole = Auth::user()->rol;
         $userTeamId = Auth::user()->team_id;
+        $puedeVerTeam9 = (int) $userTeamId === 9 || $username === 'tatiana.pizarro';
     
         $assignedTicketIds = Ticket_Asignado::pluck('id_ticket')->toArray();
         $ticketsAbiertos = "";
         $ticketsSinAsignar = "";
         $ticketsPorEquipo = "";
         $teamName = "";
+        $equipoAdicional = null;
     
         if ($userRole == 'admin') {
             $ticketsPorEquipo = Team::withCount([
@@ -48,6 +50,17 @@ class DashboardController extends Controller
                                         ->where('team_id', $userTeamId)
                                         ->count();
             $teamName = Team::where('id', $userTeamId)->value('nombre'); 
+
+            if ($username === 'tatiana.pizarro' && (int) $userTeamId !== 9) {
+                $equipoAdicional = Team::withCount([
+                    'tickets as tickets_abiertos' => function ($query) {
+                        $query->whereIn('estado', ['Abierto', 'En Curso']);
+                    },
+                    'tickets as tickets_sin_asignar' => function ($query) use ($assignedTicketIds) {
+                        $query->whereNotIn('id', $assignedTicketIds);
+                    }
+                ])->find(9);
+            }
         }
         $paraTatiana = Ticket_Interno::where('estado', 'En Curso')
         ->where('para', 'tatiana.pizarro')
@@ -61,7 +74,7 @@ class DashboardController extends Controller
          $abiertos = Ticket_Interno::where('estado', 'Abierto')
         
         ->count();
-        return view('dashboard', compact('abiertos','paraTatiana','paraIgnacio','paraInma','username', 'userRole', 'ticketsPorEquipo', 'ticketsAbiertos', 'ticketsSinAsignar', 'teamName'));
+        return view('dashboard', compact('abiertos','paraTatiana','paraIgnacio','paraInma','username', 'userRole', 'ticketsPorEquipo', 'ticketsAbiertos', 'ticketsSinAsignar', 'teamName', 'equipoAdicional', 'puedeVerTeam9'));
     }
     
 
