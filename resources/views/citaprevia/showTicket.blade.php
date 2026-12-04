@@ -40,11 +40,7 @@
                  </div>
              </div>
 
-             <div class="form-group">
-                     <label for="team_id">Para</label>
-                     <input type="text" id="team_id" name="team_id" value="{{ $ticket->team ? $ticket->team->nombre : 'No asignado' }}" readonly>
-                 
-                 </div>
+
           
                  <div class="form-group">
                      <label for="id_user">Asignado a:</label>

@@ -40,7 +40,7 @@ class ApiCPController extends Controller
             $team = $ticket->team_id;
           if($team == 9){
                 try{
-                     Mail::to("tatiana.pizarro@becallgroup.com")->send(new NotifyAbierto($enlace));
+                     Mail::to("citapreviataller@becallgroup.es")->send(new NotifyAbierto($enlace));
               
                     Log::info("correo enviado a tatiana");
                 }catch (Exception $e) {
