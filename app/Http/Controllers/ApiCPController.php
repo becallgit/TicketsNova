@@ -23,7 +23,7 @@ class ApiCPController extends Controller
             $estado = "Abierto";
             $creado = Carbon::now()->format('Y-m-d H:i:s');
             $kilometros = $request->input('kilometros');
-    
+            dd($observaciones);
             $ticket = Tickets_citaprevia::create([
                 'idlogcall' => $idlogcall,
                 'team_id' => $team_id,
