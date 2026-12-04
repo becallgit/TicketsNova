@@ -30,7 +30,7 @@ class ApiCPController extends Controller
                 'nombre_cliente' => $nombre_cliente,
                 'matricula' => $matricula,
                 'telefono' => $telefono,
-                'observaciones_ticket' => $observaciones,
+                'observaciones' => $observaciones,
                 'creado' => $creado,
                 'estado' => $estado,
                 'kilometros' => $kilometros
